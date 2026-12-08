@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `f23d8c7` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3/3 test phần A và 4 test cũ qua; thử thêm `node -e` với `' Done '` ra `['T3']`, không truyền/`null`/số trả mảng mới 6 việc, dữ liệu xấu `done: 'false'` và `done: 1` được tính là chưa xong. |
 | 2 | B | `56a9c8d` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa thân hàm `countOverdueByAssignee` trong `src/report.js`, lấy ngày theo giờ máy (`getFullYear`/`getMonth`/`getDate`); 2/2 test phần B, 3 test phần A và 4 test cũ qua; thử thêm `node -e` lúc `00:30` ngày `08/12` ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, ngày `01/12` ra `{}`, dữ liệu xấu trim tên và gom `'Chưa giao'`, `now` sai ném `Thời điểm không hợp lệ`. |
 | 3 | C | `831e3b3` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`, giữ nguyên `tasks` và `markDone`; 3/3 test phần C, phần A, phần B và 4 test cũ qua; thử thêm `node -e` với chuỗi 60 ký tự có khoảng trắng hai đầu được trim và không đổi mảng gốc, chuỗi toàn dấu cách/`null`/số báo `Tiêu đề phải là chuỗi khác rỗng`, 61 ký tự báo `Tiêu đề tối đa 60 ký tự`, mã `T9` báo `Không có việc T9`. |
+| - | D | `1e262aa` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Chỉ sửa thân hàm `renderTabs` trong `src/tabs.js`; toàn bộ 14/14 test qua; thử thêm `node -e` với `'ACTIVE'` ra `Tất cả (6) · [Đang làm (5)] · Đã xong (1)`, `'  Done  '` chọn `Đã xong`, không truyền/`null`/số/chuỗi lạ mặc định chọn `Tất cả`, dữ liệu xấu `done: 'false'` và `done: 1` được đếm vào `Đang làm`. |
 
 ## Yêu cầu đã gửi
 
@@ -20,3 +21,4 @@ Chỉ sửa hàm `countOverdueByAssignee(tasks, now)` trong tệp `src/report.js
 
 ### Lượt 3
 Chỉ sửa hàm `renameTask(list, id, newTitle)` trong tệp `src/tasks.js`, không sửa `tasks`, `markDone` hay tệp khác. Kiểm tra `newTitle`: nếu không phải chuỗi hoặc rỗng sau khi bỏ khoảng trắng hai đầu thì ném `Error('Tiêu đề phải là chuỗi khác rỗng')`; nếu sau khi bỏ khoảng trắng hai đầu dài hơn 60 ký tự thì ném `Error('Tiêu đề tối đa 60 ký tự')`; nếu không có việc nào có mã `id` thì ném `Error('Không có việc ' + id)`. Khi hợp lệ, trả danh sách mới với tiêu đề của việc `id` đã bỏ khoảng trắng hai đầu, giữ nguyên mọi trường khác và không làm thay đổi danh sách hay đối tượng việc truyền vào.
+
